@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etat du suivi</title>
+    <style>
+        body{
+            background-color: whitesmoke;
+        }
+        .co{
+            background-color: white;
+            width: 30%;
+            padding: 10px;
+            margin-left: 35%;
+            margin-right: 35%;
+            margin-top: 1.5%;
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0px 6px 12px rgb(48, 47, 47);
+        }
+        .lib{
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .libe{
+            font-weight: bold;
+            font-size: 16px;
+            color: rgb(61, 95, 9);
+        }
+        #nomVille{
+            width: 90%;
+            height: 50px;
+            border-radius: 25px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            margin-left: 5%;
+            font-weight: bold;
+        }
+        #nameville{
+            width: 90%;
+            height: 50px;
+            border-radius: 25px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            margin-left: 5%;
+            background-color: rgb(61, 95, 9);
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.2 ease, box-shadow 0.2 ease;
+        }
+        #nameville.elevated{
+            transform: translateY(-7px);
+            box-shadow: 0px 6px 18px rgb(154, 221, 54);
+        }
+        .data{
+            width: 30%;
+            height: max-content;
+            background-color: rgb(154, 221, 54,0.8);
+            margin-bottom: 0.5%;
+            border-radius: 10px;
+            box-shadow: 0px 2px 4px rgb(199, 199, 199);
+            padding: 10px;
+        }
+        .relativeinfos{
+            align-items: center;
+            justify-content: space-around;
+            display: flex;
+            background-color: white;
+            width: 96%;
+            padding: 10px;
+            height: max-content;
+            margin-left: 1.5%;
+            margin-top: 3%;
+            border-radius: 10px;
+            box-shadow: 0px 6px 12px rgb(48, 47, 47);
+        }
+        #nbA{
+            font-weight: bold;
+            color: green;
+            font-size: 20px;
+        }
+        #nbI{
+            font-weight: bold;
+            color: green;
+            font-size: 20px;
+        }
+        #nbL{
+            font-weight: bold;
+            color: green;
+            font-size: 20px;
+        }
+        button{
+            background-color: green;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            padding: 7px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="co">
+        <label class="lib">Selectionnez une ville</label>
+        <br>
+        <div id="co-form">
+            <form action="" method="post">
+                <select name="nomVille" id="nomVille">
+                    <option value="not">Selectionnez une ville</option>
+                    <option value="opt1">Douala - Bonaberi</option>
+                    <option value="opt2">Douala - Akwa</option>
+                </select>
+                <br>
+                <input type="submit" value="Selectionner la ville" name="nameville" id="nameville">
+            </form>
+        </div>
+    </div>
+    <div class="relativeinfos">
+        <div class="data">
+            <label class="libe">Nombres d'appartements libre</label>
+            <br>
+            <label id="nbA">/</label>
+            <br>
+            <button id="AfficheAppart">Voir plus -></button>
+        </div>
+        <div class="data">
+            <label class="libe">Nombres d'immeubles</label>
+            <br>
+            <label id="nbI">/</label>
+            <br>
+            <button id="AfficheImmeuble">Voir plus -></button>
+        </div>
+        <div class="data">
+            <label class="libe">Nombres total de locataire</label>
+            <br>
+            <label id="nbL">/</label>
+            <br>
+            <button id="AfficheLocataire">Voir plus -></button>
+        </div>
+    </div>
+
+
+    <script>
+       var btn= document.getElementById('nameville');
+       btn.addEventListener('mouseover',()=>{
+          btn.classList.add('elevated');
+        });
+        btn.addEventListener('mouseout',()=>{
+            btn.classList.remove('elevated');
+        });
+        function chargerInfosVille() {
+            let ville = document.getElementById('nomVille').value;
+            if (ville === 'not') {
+                nbA.innerHTML = `/`;
+                nbI.innerHTML = `/`;
+                nbL.innerHTML = `/`;
+                return;
+            }else{
+                let nbA = document.getElementById('nbA');
+                let nbI = document.getElementById('nbI');
+                let nbL = document.getElementById('nbL');
+                fetch('../backend/activite.php',{
+                    method:'POST',
+                    headers:{
+                        'Content-Type':'application/x-www-form-urlencoded',
+                    },
+                    body:'ville='+encodedURIComponent(ville)
+                }).then(
+                    response =>response.json()
+                ).then(
+                    data => {
+                        nbA.textContent = data.appartements,
+                        nbI.textContent = data.immeuble,
+                        nbL.textContent = data.locataire
+                    }
+                );
+            }
+
+        }
+        document.getElementById('nomVille').addEventListener('change',()=>{
+            
+        });
+    </script>
+</body>
+</html>
